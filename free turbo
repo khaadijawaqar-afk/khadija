@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow AI (Free)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6fb;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(135deg, #6a5cff, #8b7cff);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    input[type="file"] {
+      margin: 10px 0;
+    }
+    button {
+      background: #6a5cff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #594be0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-size: 14px;
+    }
+    .output {
+      background: #f0f1ff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin: 30px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StudyFlow AI</h1>
+    <p>Free • Unlimited Uploads • Learn from Your PDFs</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>📄 Upload Your PDF / Notes</h2>
+      <input type="file" id="fileInput" multiple accept=".pdf,.txt" />
+      <p><strong>Unlimited uploads</strong> (stored locally in your browser).</p>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Ask a Question / Get Study Help</h2>
+      <textarea id="question" placeholder="Ask something like: Explain trigonometric ratios or make me a quiz..."></textarea>
+      <br /><br />
+      <button onclick="generateResponse()">Generate</button>
+      <div id="response" class="output"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Auto Quiz Generator (Demo)</h2>
+      <button onclick="generateQuiz()">Make Practice Test</button>
+      <div id="quiz" class="output"></div>
+    </div>
+  </main>
+
+  <footer>
+    Built as a free Turbo‑AI‑style study app • No upload limits
+  </footer>
+
+  <script>
+    function generateResponse() {
+      const q = document.getElementById('question').value;
+      if (!q) {
+        document.getElementById('response').textContent = "Please type a question.";
+        return;
+      }
+      document.getElementById('response').textContent =
+        "(Demo AI Response)\n\nI will explain this topic step‑by‑step and help you understand it.\n\nQuestion: " + q +
+        "\n\nIn a real version, this would use an AI model (like OpenAI or open‑source LLMs) to give full explanations based on your uploaded PDFs.";
+    }
+
+    function generateQuiz() {
+      document.getElementById('quiz').textContent =
+        "Practice Quiz (Example):\n\n1) What is sin(30°)?\nA) 1\nB) 1/2 ✅\nC) √3/2\n\n2) What does cosine represent in a right triangle?\nA) Opposite/Hypotenuse\nB) Adjacent/Hypotenuse ✅\nC) Opposite/Adjacent\n\n(Real version would auto‑generate questions from your PDFs.)";
+    }
+  </script>
+</body>
+</html>
